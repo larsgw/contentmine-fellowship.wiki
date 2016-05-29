@@ -8,7 +8,7 @@ A program visualizing and listing data extracted with ContentMine software from 
 ### My proposal
 My proposal is to collect data about conifers and visualize it in a dynamic HTML page. It consists of three parts.
 
-The first part is to make and/or generate the RegEx after analyzing what sentences occur often. Examples of such sentences are `<species> is <property> <value>`, `<species> has <property> <value>` and `After <process>, <species> displays <something>`. Last example from [PMC4351838](http://www.ncbi.nlm.nih.gov/pubmed/25853802) (Original sentence: *'Conversely, after girdling, Pinus canariensis displays an active growth from the upper edge, being often able to reconnect the phloem and surmount the injury if the removed ring is not too wide.'*).
+The first part is to make and/or generate the RegEx after analyzing which sentences occur often. Examples of such sentences are `<species> is <property> <value>`, `<species> has <property> <value>` and `After <process>, <species> displays <something>`. Last example from [PMC4351838](http://www.ncbi.nlm.nih.gov/pubmed/25853802) (Original sentence: *'Conversely, after girdling, Pinus canariensis displays an active growth from the upper edge, being often able to reconnect the phloem and surmount the injury if the removed ring is not too wide.'*).
 
 Analyzing the text will be done manually, as it would take way more time and work to write a program for this purpose. Then, actual expressions can be generated to match for certain species, by combining RegEx to match a certain name and RegEx for the found sentences.
 
