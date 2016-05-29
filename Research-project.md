@@ -1,4 +1,4 @@
-## Research project
+## Analyzer and data visualizer for papers about conifers
 
 ### Description
 A program visualizing and listing data extracted with ContentMine software from a list of papers resulting from a query. Different types of data (authors, genes, molecules etc.) will be listed in different columns.
@@ -8,11 +8,11 @@ My proposal is to collect data about conifers and visualize it in a dynamic HTML
 
 The first part is to make and/or generate the RegEx after analyzing which sentences occur often. Examples of such sentences are `<species> is <property> <value>`, `<species> has <property> <value>` and `After <process>, <species> displays <something>`. Last example from [PMC4351838](http://www.ncbi.nlm.nih.gov/pubmed/25853802) (Original sentence: *'Conversely, after girdling, Pinus canariensis displays an active growth from the upper edge, being often able to reconnect the phloem and surmount the injury if the removed ring is not too wide.'*).
 
-Analyzing the text will be done manually, as it would take way more time and work to write a program for this purpose. Then, actual expressions can be generated to match for certain species, by combining RegEx to match a certain name and RegEx for the found sentences.
+Selecting sentence structures from the text will be done manually, as it would take way more time and work to write a program for this purpose. Then, actual expressions can be generated to match for certain species, by combining RegEx to match a certain name and RegEx for the found sentence structures.
 
 The second part is to write a program to convert all data to JSON format. The structure of the JSON will, if possible, follow certain guidelines. An example of a guideline is the structure Wikidata uses. If not possible, guidelines will be made. The data will periodically be converted by hand, and put on a server.
 
-The third part is to use the data to make a database.
+The third part is to use the data to make a database. This will be shown on a dynamic website, which will probably be made with HTML, CSS and jQuery or AngularJS and will be put online. Its main structure is explained here:
 
 * It will have a search function. The results will be a list of objects found in the database, and all related items.
 * The object will be an expandable card containing information like type of object (species, gene, etc.), graphs and properties found with the RegEx.
