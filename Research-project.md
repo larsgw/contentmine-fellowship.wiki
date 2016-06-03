@@ -36,20 +36,21 @@ Then, the formatted HTML is analysed with the `ami` package, and the data is sto
     ami2-species --project Pinus_sylvestris -i scholarly.html --sp.species --sp.type binomial
 
 ### Further processing
-The next step is to automatically find out the relation between the found data and the species. For this to work, you need RegEx, or an entire program, that can recognize often occurring sentences that saying something about the species. For example, a sentence like this:
+The next step is to automatically find out the relation between the found data and the species. For this to work, you need RegEx, or an entire program, that can recognize often occurring sentences that says something about the species. For example, a sentence like this (from [PMC4422480](http://www.ncbi.nlm.nih.gov/pmc/articles/PMC4422480/)):
 
-    P. sylvestris is named by Carl Linnaeus
+    ...it produces a number of important metabolites, e.g. flavonoids, anthocyanins, stilbenes, condensed tannins and phenolics.
 
-can be matched with RegEx like this:
+can be analysed with RegEx. This uses sentences with certain structures to find properties of, in this case, Scots pine. Both the property name, and possibly the value, are stored, and used in further processing. Other examples of such sentences are `<species> has <property>`, `<species> is <property> <value>` and `After <process>, <species> displays <something>`. Last example from [PMC4351838](http://www.ncbi.nlm.nih.gov/pmc/articles/PMC4351838/), original sentence: '… after girdling, Pinus canariensis displays an active growth from the upper edge ...'
 
-    P(inus|\.) sylvestris is ([a-zA-Z0-9 ]+?) (by ([a-zA-Z0-9 ]+)|[a-zA-Z0-9 ]+)(,|\.|$)
-    
-    Matches: '.', 'named', 'by Carl Linnaeus', 'Carl Linnaeus', ''
-
-This uses sentences with the verb 'to be' to find properties of, in this case, Scotts pine. Both the property name (in this case match 2) and the value (in this case match 3) are stored, and used in further processing.
+Selecting sentence structures from the text will be done manually, as it would take way more time and work to write a program for this purpose. Then, actual expressions can be generated to match for certain species, by combining RegEx to match a certain name (for example `P(inus|\.) sylvestris`) and RegEx for the found sentence structures.
 
 ### Output
 The properties of the species and other objects found in the papers will be stored on a webserver as JSON. This way, a database for conifers can be generated which can be searched by users. Search results may include tables, graphs and Wikidata-like pages.
 
 ### HTML page
-The exact structure of the page is still to be debated, but will probably be made with HTML, CSS and jQuery or AngularJS. It will fetch the JSON data from the server, and when the user searches, generate graphs and display data.
+The exact structure of the page is still to be discussed, but will probably be made with HTML, CSS and jQuery or AngularJS. It will fetch the JSON data from the server, and when the user searches, generate graphs and display data.
+
+![Example of a column, here with tweets.](https://github.com/larsgw/contentmine-fellowship/blob/master/img/Example_tweet_column.png)
+
+## Outreach
+I will blog regularly what I've accomplished and how. This will be done with reports, probably occurring every one or two weeks, containing examples and references to code. I'll use this GitHub repository to keep track of my own tasks and resulting code, and the wiki for reports.
