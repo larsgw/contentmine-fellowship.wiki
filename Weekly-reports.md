@@ -1,3 +1,79 @@
+## Week 28
+
+I made a test JavaScript file for NodeJS to practice it, and prepare more for the project. The result ([here](https://github.com/larsgw/contentmine-fellowship/blob/master/js/test.js)) is a small program with some options:
+
+    Options:
+    
+      -h, --help     output usage information
+      -V, --version  output the version number
+      -o <path>      File to write data to
+      -c <path>      File to print
+      -t <string>    Text to print
+      -d <string>    Data to write to file
+      -v <string>    Verbosity: DEBUG, INFO, LOG, WARN or ERROR
+
+I made a custom logger and a program to parse passed arguments. The option to parse with the commander module, as seen here:
+
+    var program = require(commander);
+    
+    program.parse(process.argv);
+
+which is used in the `quickscrape` code as well, didn't really work for me. Maybe I did something wrong.
+
+When I run the following code
+
+    var program = require('commander');
+    
+    program
+      .option('-t',
+	      'Test A')
+      .option('-T',
+	      'Test B')
+     .parse(process.argv);
+
+    console.log(program);
+
+like this
+
+    node file.js -t 'Test' -T 'Test'
+
+the console outputs this:
+
+    { commands: [],
+      options: 
+      [ { flags: '-t',
+  	required: 0,
+	optional: 0,
+	bool: true,
+	long: '-t',
+	description: 'Test A' },
+        { flags: '-T',
+	  required: 0,
+	  optional: 0,
+	  bool: true,
+	  long: '-T',
+	  description: 'Test B' } ],
+      _execs: {},
+      _allowUnknownOption: false,
+      _args: [],
+      _name: 'file',
+      Command: [Function: Command],
+      Option: [Function: Option],
+      _events: { '-t': [Function], '-T': [Function] },
+      rawArgs: 
+      [ 'node',
+        '/home/larsw/public_html/cm-repo/js/file.js',
+        '-t',
+        'Test',
+        '-T',
+        'Test' ],
+      T: true,
+      args: [ 'Test', 'Test' ] }
+
+This doesn't seem right to me. Maybe my knowledge about command line arguments is incorrect, but not to this extent, I think. So I made a parser myself. Not sure if it follows any standard, but it works for me, for now. I will update the documentation shortly.
+
+Next week I'll look into `norma` to see how it changes the format of papers from XML/HTML to sHTML, and ChemicalTagger to see how it recognises sentences.
+
 ## Week 27
 
 I updated [Citation.js](https://larsgw.github.io/citation.js/) to accept `quickscrape`'s results.json. Results can be viewed [here](https://larsgw.github.io/citation.js/demo.html#cm-in).
