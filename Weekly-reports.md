@@ -1,3 +1,5 @@
+> From now on, weekly reports and other posts can be viewed [here](https://larsgw.blogspot.nl/search/label/Weekly%20Report) as well.
+
 ## Week 28
 
 I made a test JavaScript file for NodeJS to practice it, and prepare more for the project. The result ([here](https://github.com/larsgw/contentmine-fellowship/blob/master/js/test.js)) is a small program with some options:
