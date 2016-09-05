@@ -1,4 +1,4 @@
-> From now on, weekly reports and other posts can be viewed [here](https://larsgw.blogspot.nl/search/label/Weekly%20Report) as well.
+> Converting Blogger HTML to markdown every week is too much for me. Weekly reports and other posts are solely posted [here](https://larsgw.blogspot.nl/search/label/Weekly%20Report).
 
 ## Week 31
 
